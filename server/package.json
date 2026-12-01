@@ -11,7 +11,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.7",
+    "@fastify/static": "^11.0.0",
     "@hub/shared": "*",
     "better-sqlite3": "^12.11.1",
     "fastify": "^5.3.2",
@@ -19,9 +19,9 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^22.13.10",
+    "@types/node": "^22.20.7",
     "tsx": "^4.19.3",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }
