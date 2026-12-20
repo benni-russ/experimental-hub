@@ -1,0 +1,19 @@
+/* AI-001.1 KI als Coding-Co-Pilot: Vorschlag, Vergleichstabelle und Liste, keine Bedienung außer Kopieren.
+   Jedes Urteil trägt Zeichen und Wort; die Farbe hilft nur beim Überfliegen. */
+.cp-explain { display: grid; gap: var(--abstand-4); min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.cp-explain p, .cp-explain h3 { margin: 0; }
+.cp-explain h3 { margin-top: var(--abstand-2); }
+
+.cp-table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 0.9rem; }
+.cp-table caption { text-align: left; color: var(--farbe-text-gedaempft); font-size: 0.85rem; margin-bottom: var(--abstand-1); }
+.cp-table th, .cp-table td { padding: var(--abstand-2); border-bottom: 1px solid var(--farbe-rahmen-stark); text-align: left; vertical-align: top; }
+.cp-table thead th { font-size: 0.85rem; color: var(--farbe-text-gedaempft); font-weight: var(--gewicht-halbfett); }
+.cp-table tbody th { font-weight: var(--gewicht-normal); min-width: 10rem; }
+.cp-verdict { display: inline-flex; align-items: center; gap: var(--abstand-1); }
+.cp-valid { background: var(--farbe-erfolg-weich); border-color: transparent; color: var(--farbe-erfolg); }
+.cp-invalid { background: var(--farbe-fehler-weich); border-color: transparent; color: var(--farbe-fehler); }
+.cp-throws { background: var(--farbe-warnung-weich); border-color: transparent; color: var(--farbe-warnung); }
+.cp-reason { display: block; margin-top: var(--abstand-1); font-size: 0.85rem; overflow-wrap: anywhere; }
+
+.cp-gaps, .cp-checklist { display: grid; gap: var(--abstand-2); margin: 0; padding-left: var(--abstand-5); }
+.cp-gaps code { overflow-wrap: anywhere; }

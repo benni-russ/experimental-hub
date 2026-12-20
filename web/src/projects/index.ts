@@ -47,6 +47,7 @@ import FunnelSketch from './d-003-funnel/Sketch';
 import { meta as uxHypothesisMeta } from './d-003.1-ux-hypothesis/content';
 import { meta as structuredJsonMeta } from './ai-001-structured-json/content';
 import StructuredJsonSketch from './ai-001-structured-json/Sketch';
+import { meta as copilotMeta } from './ai-001.1-copilot/content';
 import SampleSketch from './000-sample/Sketch';
 
 export interface ProjectModule {
@@ -172,6 +173,7 @@ export const projects: ProjectModule[] = [
     Demo: lazy(() => import('./ai-001-structured-json/Demo')),
     UnderTheHood: lazy(() => import('./ai-001-structured-json/UnderTheHood')),
   },
+  { meta: copilotMeta, UnderTheHood: lazy(() => import('./ai-001.1-copilot/Explanation')) },
 ];
 
 if (import.meta.env.DEV) {
