@@ -14,6 +14,10 @@ import { meta as srmMeta } from './a-003-srm/content';
 import SrmSketch from './a-003-srm/Sketch';
 import { meta as simpsonMeta } from './a-004-simpson/content';
 import SimpsonSketch from './a-004-simpson/Sketch';
+import { meta as ownTestMeta } from './a-005-own-test/content';
+import OwnTestSketch from './a-005-own-test/Sketch';
+import { meta as hypothesisMeta } from './a-005.1-hypothesis/content';
+import { meta as checklistMeta } from './a-005.2-checklist/content';
 import { meta as jsonApiMeta } from './b-001-json-api/content';
 import JsonApiSketch from './b-001-json-api/Sketch';
 import { meta as jsonVsObjectsMeta } from './b-001.1-json-vs-objects/content';
@@ -88,6 +92,14 @@ export const projects: ProjectModule[] = [
     Demo: lazy(() => import('./a-004-simpson/Demo')),
     UnderTheHood: lazy(() => import('./a-004-simpson/UnderTheHood')),
   },
+  {
+    meta: ownTestMeta,
+    Sketch: OwnTestSketch,
+    Demo: lazy(() => import('./a-005-own-test/Demo')),
+    UnderTheHood: lazy(() => import('./a-005-own-test/UnderTheHood')),
+  },
+  { meta: hypothesisMeta, UnderTheHood: lazy(() => import('./a-005.1-hypothesis/Explanation')) },
+  { meta: checklistMeta, UnderTheHood: lazy(() => import('./a-005.2-checklist/Checklist')) },
   {
     meta: jsonApiMeta,
     Sketch: JsonApiSketch,

@@ -1,0 +1,30 @@
+/* A-005.2 Checkliste vor dem Start. Nur Tokens; der Fortschritt steht als Zahl und Wort. */
+
+.cl-checklist,
+.cl-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-4); min-width: 0; }
+.cl-checklist > p,
+.cl-group > h3 { margin: 0; }
+.cl-progress { display: flex; flex-wrap: wrap; gap: var(--abstand-3); align-items: center; justify-content: space-between; }
+.cl-progress-text { margin: 0; display: inline-flex; gap: var(--abstand-2); align-items: center; }
+.cl-progress .btn { display: inline-flex; gap: var(--abstand-2); align-items: center; }
+.cl-count { font-size: 0.85rem; font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); font-variant-numeric: tabular-nums; }
+.cl-items { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--abstand-2); }
+.cl-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--abstand-3);
+  align-items: start;
+  padding: var(--abstand-3) var(--abstand-4);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-flaeche);
+}
+.cl-item:has(input:checked) { background: var(--farbe-flaeche-neutral); }
+.cl-item input { width: 1.25rem; height: 1.25rem; margin: 0.15em 0 0; accent-color: var(--farbe-akzent); }
+.cl-item label { font-weight: var(--gewicht-mittel); cursor: pointer; }
+.cl-body { display: grid; gap: var(--abstand-1); min-width: 0; }
+.cl-source { margin: 0; font-size: 0.9rem; color: var(--farbe-text-gedaempft); overflow-wrap: break-word; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-checklist * { transition: none; animation: none; }
+}
