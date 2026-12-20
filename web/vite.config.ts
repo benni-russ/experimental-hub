@@ -11,6 +11,22 @@ export default defineConfig({
   plugins: [react()],
   // Der Prüf-Worker nutzt dynamische Imports; das geht nur im ES-Format.
   worker: { format: 'es' },
+  build: {
+    rolldownOptions: {
+      output: {
+        // React und seine Begleiter ändern sich selten und machen gut ein Drittel
+        // des Startbündels aus: eigene Datei, damit keine über 500 kB liegt.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|@tanstack)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       // Der Client ruft `${base}api` auf; der Server ist pfadneutral, also fällt das Präfix weg.
