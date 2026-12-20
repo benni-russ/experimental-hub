@@ -3,7 +3,7 @@
 [![CI](https://github.com/benni-russ/experimental-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/benni-russ/experimental-hub/actions/workflows/ci.yml)
 
 Meine Lern-App für Themen aus dem E-Commerce-Alltag: A/B-Tests und Statistik,
-Web und APIs, Personalisierung und Digital Experience. Jeder Versuch beginnt
+Web und APIs, Personalisierung, Digital Experience sowie KI und Automatisierung. Jeder Versuch beginnt
 mit einer Alltagsfrage und einer Schätzung aus dem Bauch. Danach kommen eine
 interaktive Demo, die Erklärung „Unter der Haube“, ein Quiz, Fragen zum
 Nachdenken und Karteikarten, die nach dem Leitner-System wiederkommen. Der Hub
@@ -13,7 +13,7 @@ läuft auf einem Raspberry Pi im Heimnetz.
 
 ## Was drin ist
 
-16 Versuche und 11 Mini-Einheiten in vier Tracks:
+17 Versuche und 12 Mini-Einheiten in fünf Tracks:
 
 | Track | Versuche (Auswahl) |
 |---|---|
@@ -21,6 +21,7 @@ läuft auf einem Raspberry Pi im Heimnetz.
 | Web & APIs | JSON API Explorer, HTTP Request Visualizer, Event Loop, GA4 Event Builder, Testing Playground |
 | Personalisierung | Rule Builder, Product Feed Inspector, Recommendation Demo |
 | Digital Experience | Accessibility Playground, Core Web Vitals, Conversion Funnel Simulator |
+| AI & Automation | Prompt → Structured JSON, KI als Coding-Co-Pilot |
 
 <table>
   <tr>
@@ -46,6 +47,9 @@ Ein paar Details:
   Netzzugriff und wird gegen typische Fehler geprüft.
 - **Keine echten Daten.** Shop, Produkte und Feeds sind erfunden, HTTP-Demos
   laufen gegen einen simulierten Server.
+- **Modellantworten prüfen:** Ein nachgebautes Sprachmodell ordnet 20
+  Kundenanfragen als JSON ein, mit typischen Fehlern. Man sieht, was
+  Schema-Prüfung, Reparatur und Nachfragen bringen und was nicht.
 - **Bedienbar mit Tastatur** und auf dem Handy.
 
 ## Stack
@@ -55,7 +59,7 @@ Ein paar Details:
   eigenes CSS-Designsystem, Diagramme als selbst gezeichnete SVGs
 - Server: Fastify 5, Zod, SQLite (better-sqlite3) mit SQL-Migrationen. Ein
   einziger Node-Dienst liefert API und Oberfläche aus.
-- Tests: Vitest, rund 1.700 Tests. CI auf GitHub Actions bei jedem Push.
+- Tests: Vitest, rund 1.800 Tests. CI auf GitHub Actions bei jedem Push.
 - Betrieb: Raspberry Pi hinter Caddy, Zugriff nur aus dem eigenen Netz
 
 ## Wie der Hub entstanden ist
@@ -97,8 +101,8 @@ Anmeldung; er gehört deshalb nur ins eigene Netz, nicht ins offene Internet.
 
 ## Vorgemerkt
 
-- **Track AI & Automation:** strukturierte Ausgaben von Sprachmodellen prüfen
-  (Prompt → JSON) und RAG einfach visualisiert.
+- **AI-002 RAG einfach visualisiert:** Wie findet ein System die passenden
+  Stellen, bevor das Modell antwortet?
 - **Einstellungen:** ein eigener Bereich mit Zahnrad-Icon unten in der
   Seitenleiste, über der Statuskarte. Was hineinkommt, ist noch offen.
 
