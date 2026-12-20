@@ -11,7 +11,7 @@ export const meta: ContentMeta = {
   kind: 'project',
   question: 'Wie kann ein Effekt in jedem Segment steigen und insgesamt fallen?',
   buildsOn: ['A-002', 'A-003'],
-  leadsTo: ['D-003'],
+  leadsTo: ['D-003', 'A-005'],
   intro: {
     text:
       'Ein Shop testet eine neue Variante B gegen die bisherige Variante A. ' +

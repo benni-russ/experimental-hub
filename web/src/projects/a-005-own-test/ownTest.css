@@ -1,0 +1,128 @@
+/* A-005 Ein eigener Test von A bis Z. Nur Tokens; jeder Zustand trägt Zeichen und Wort, die Farbe hilft
+   nur beim Überfliegen. Gold nur in der InsightBox. */
+
+.ot-demo,
+.ot-section,
+.ot-hood,
+.ot-sliders,
+.ot-run-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-4); min-width: 0; }
+.ot-demo { container-type: inline-size; gap: var(--abstand-6); }
+.ot-section > h3,
+.ot-section > p,
+.ot-hood > h3,
+.ot-hood > p { margin: 0; }
+.ot-hood h3 { margin-top: var(--abstand-2); }
+.ot-hint { margin: 0; font-size: 0.9rem; color: var(--farbe-text-gedaempft); }
+.ot-section > [aria-live]:empty { margin-top: calc(-1 * var(--abstand-4)); }
+.ot-num { font-family: var(--schrift-code); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ot-step {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: var(--gewicht-mittel);
+  color: var(--farbe-text-gedaempft);
+}
+
+/* Schritt 1: Felder und Hinweise */
+.ot-field { display: grid; gap: var(--abstand-1); min-width: 0; }
+.ot-issues,
+.ot-notes,
+.ot-reading { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--abstand-2); }
+.ot-issues li { display: flex; gap: var(--abstand-2); align-items: flex-start; }
+.ot-ok { color: var(--farbe-erfolg); }
+.ot-warn { color: var(--farbe-warnung); }
+
+/* Schritt 2: Regler und Kennzahlen */
+@container (min-width: 40rem) {
+  .ot-sliders { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--abstand-6); }
+}
+.ot-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--abstand-3); min-width: 0; }
+.ot-metrics .metric {
+  min-width: 0;
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+}
+.ot-status,
+.ot-verdict {
+  display: flex;
+  gap: var(--abstand-2);
+  align-items: flex-start;
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-flaeche-neutral);
+}
+.ot-status-ok,
+.ot-verdict-better { background: var(--farbe-erfolg-weich); }
+.ot-status-too-long,
+.ot-status-too-short,
+.ot-verdict-worse,
+.ot-verdict-broken { background: var(--farbe-warnung-weich); }
+.ot-status .icon,
+.ot-verdict .icon { margin-top: 0.15em; }
+
+/* Schritt 3: Stufen der Anbindung */
+.ot-stages { margin: 0; padding: 0 0 0 0.7rem; list-style: none; display: grid; gap: 0; counter-reset: ot-stage; }
+.ot-stage {
+  display: grid;
+  gap: var(--abstand-1);
+  min-width: 0;
+  padding: var(--abstand-3) 0 var(--abstand-3) var(--abstand-6);
+  border-left: 2px solid var(--farbe-rahmen);
+  position: relative;
+  counter-increment: ot-stage;
+}
+.ot-stage::before {
+  content: counter(ot-stage);
+  position: absolute;
+  left: calc(-0.7rem - 1px);
+  top: var(--abstand-3);
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  border: var(--linie);
+  border-radius: var(--radius-rund);
+  background: var(--farbe-hintergrund);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.ot-fault { display: grid; gap: var(--abstand-1); margin-top: var(--abstand-2); min-width: 0; }
+.ot-fault .switch { justify-self: start; max-width: 100%; text-align: left; }
+
+/* Schritt 4: Testlauf */
+.ot-invented {
+  justify-self: start;
+  background: var(--farbe-flaeche-neutral);
+  border-color: var(--farbe-rahmen-stark);
+  color: var(--farbe-text);
+}
+.ot-run { display: flex; flex-wrap: wrap; gap: var(--abstand-3); align-items: center; }
+.ot-run .btn { display: inline-flex; gap: var(--abstand-2); align-items: center; }
+.ot-table { width: 100%; min-width: 40rem; font-size: 0.9rem; }
+.ot-table caption { text-align: left; padding-bottom: var(--abstand-2); color: var(--farbe-text-gedaempft); font-size: 0.85rem; }
+.ot-table th,
+.ot-table td { padding: var(--abstand-2) var(--abstand-3); border-bottom: var(--linie); text-align: left; vertical-align: middle; }
+.ot-table thead th { font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.ot-table td.ot-num { text-align: right; }
+.ot-notes { font-size: 0.9rem; }
+.ot-reading { counter-reset: ot-read; }
+.ot-reading li { counter-increment: ot-read; padding-left: var(--abstand-6); position: relative; }
+.ot-reading li::before {
+  content: counter(ot-read) '.';
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--farbe-text-gedaempft);
+}
+.ot-reading .ot-ok,
+.ot-reading .ot-warn { display: inline-flex; gap: 4px; align-items: center; font-weight: var(--gewicht-halbfett); }
+
+/* Unter der Haube */
+.ot-hood ul,
+.ot-hood ol { margin: 0; padding-left: var(--abstand-5); display: grid; gap: var(--abstand-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-demo *,
+  .ot-hood * { transition: none; animation: none; }
+}

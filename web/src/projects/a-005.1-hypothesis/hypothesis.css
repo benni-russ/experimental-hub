@@ -1,0 +1,53 @@
+/* A-005.1 Hypothesen bilden. Nur Tokens; Rückmeldung immer mit Zeichen und Wort. */
+
+.hy-explanation,
+.hy-exercise { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-4); min-width: 0; }
+.hy-explanation > h3,
+.hy-explanation > p { margin: 0; }
+.hy-explanation > h3 { margin-top: var(--abstand-2); }
+
+.hy-parts { margin: 0; display: grid; gap: var(--abstand-2); }
+.hy-part {
+  display: grid;
+  gap: var(--abstand-1);
+  padding: var(--abstand-3) var(--abstand-4);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-flaeche);
+}
+.hy-part dd { margin: 0; }
+.hy-role { color: var(--farbe-text-gedaempft); font-size: 0.85rem; font-weight: normal; }
+
+.hy-table { width: 100%; min-width: 30rem; font-size: 0.9rem; }
+.hy-table caption { text-align: left; padding-bottom: var(--abstand-2); color: var(--farbe-text-gedaempft); font-size: 0.85rem; }
+.hy-table th,
+.hy-table td { padding: var(--abstand-2) var(--abstand-3); border-bottom: var(--linie); text-align: left; vertical-align: top; }
+.hy-table thead th { font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+
+.hy-examples { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--abstand-4); }
+.hy-example fieldset { margin: 0; padding: var(--abstand-3) var(--abstand-4); border: var(--linie); border-radius: var(--radius-klein); min-width: 0; }
+.hy-example legend { padding: 0; float: left; width: 100%; margin-bottom: var(--abstand-3); }
+.hy-number { display: block; font-size: 0.8rem; font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.hy-options { clear: both; display: flex; flex-wrap: wrap; gap: var(--abstand-2); }
+.hy-option {
+  display: inline-flex;
+  gap: var(--abstand-2);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--abstand-3);
+  border: var(--linie);
+  border-radius: var(--radius-rund);
+  cursor: pointer;
+}
+.hy-option:has(input:checked) { border-color: var(--farbe-akzent); background: var(--farbe-akzent-weich); }
+.hy-option:has(input:focus-visible) { box-shadow: var(--fokus-ring); }
+.hy-feedback { margin: var(--abstand-2) 0 0; }
+.hy-feedback:empty { display: none; }
+.hy-right :is(.icon, strong) { color: var(--farbe-erfolg); }
+.hy-wrong :is(.icon, strong) { color: var(--farbe-warnung); }
+.hy-feedback strong { font-weight: var(--gewicht-halbfett); }
+.hy-score { margin: 0; font-weight: var(--gewicht-mittel); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-explanation * { transition: none; animation: none; }
+}
