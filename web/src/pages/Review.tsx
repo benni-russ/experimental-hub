@@ -26,21 +26,44 @@ import { isTypingTarget } from '../shell/hotkey';
 import { REVIEW } from '../shell/nav';
 import { dueHeadline } from '../shell/due';
 import { TrackIcon } from '../design/components/TrackIcon';
+import { browserStorage } from '../shell/rail';
+import { applyLimit, readReviewLimit, type ReviewLimit } from '../settings/reviewLimit';
 
 export function Review() {
   const [params] = useSearchParams();
   const scope = parseReviewScope(params);
+  const href = reviewScopeHref(scope);
+  // „Nächste Runde“ nach einer gekappten Runde zählt hoch; ein neuer Bereich beginnt bei 0.
+  const [next, setNext] = useState({ href, n: 0 });
+  const n = next.href === href ? next.n : 0;
   // Ändert sich der Bereich (z. B. Link aus der Glocke), beginnt die Runde frisch.
-  return <ScopedReview key={reviewScopeHref(scope)} scope={scope} />;
+  return (
+    <ScopedReview
+      key={`${href}#${n}`}
+      scope={scope}
+      startNow={n > 0}
+      onNextRound={() => setNext({ href, n: n + 1 })}
+    />
+  );
 }
 
-function ScopedReview({ scope }: { scope: ReviewScope }) {
+function ScopedReview({
+  scope,
+  startNow,
+  onNextRound,
+}: {
+  scope: ReviewScope;
+  startNow: boolean;
+  onNextRound: () => void;
+}) {
   const due = useDueCards();
+  // Einmal je Runde gelesen; gesperrter Speicher heißt „alle“.
+  const [limit] = useState<ReviewLimit>(() => readReviewLimit(browserStorage));
   // Die Liste wird einmal eingefroren, sobald frische Daten da sind (nicht der
   // Cache-Stand vom letzten Besuch): spätere Neuladungen (nach jeder Bewertung)
   // dürfen die Runde nicht umsortieren.
   const [items, setItems] = useState<ResolvedReviewItem[] | null>(null);
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(startNow);
   if (items === null && due.data && canFreezeRound(due)) {
     setItems(orderByTopic(filterByScope(resolveReviewItems(due.data, reviewLookup), scope)));
   }
@@ -56,13 +79,24 @@ function ScopedReview({ scope }: { scope: ReviewScope }) {
     return <p className="muted">Lädt …</p>;
   }
   if (scope.kind === 'all' && !started && items.length > 0) {
-    return <Overview items={items} onStart={() => setStarted(true)} />;
+    return <Overview items={items} limit={limit} onStart={() => setStarted(true)} />;
   }
-  return <Round items={items} scope={scope} />;
+  // Die Grenze greift nach Bereichsfilter und Sortierung: die ersten n.
+  const { round, rest } = applyLimit(items, limit);
+  return <Round items={round} capped={rest > 0} scope={scope} onNextRound={onNextRound} />;
 }
 
-function Overview({ items, onStart }: { items: ResolvedReviewItem[]; onStart: () => void }) {
+function Overview({
+  items,
+  limit,
+  onStart,
+}: {
+  items: ResolvedReviewItem[];
+  limit: ReviewLimit;
+  onStart: () => void;
+}) {
   const groups = groupByTopic(items);
+  const capped = limit !== null && items.length > limit;
   return (
     <div className="review">
       <Breadcrumb crumbs={breadcrumbFor({ kind: 'page', label: REVIEW.label })} />
@@ -70,9 +104,14 @@ function Overview({ items, onStart }: { items: ResolvedReviewItem[]; onStart: ()
       <p className="muted">{dueHeadline(items.length)}</p>
       <div className="review-actions">
         <Button variant="primary" onClick={onStart}>
-          Alle lernen
+          {capped ? `${limit} Karten lernen` : 'Alle lernen'}
         </Button>
       </div>
+      {capped && (
+        <p className="muted review-limit-hint">
+          Höchstens {limit} Karten je Runde. <Link to="/einstellungen">In den Einstellungen ändern</Link>
+        </p>
+      )}
       {groups.map((g) => (
         <section key={g.track} className="review-topic" aria-labelledby={`thema-${g.track}`}>
           <div className="review-topic-head">
@@ -117,11 +156,25 @@ function ScopeLine({ scope, withLink = true }: { scope: ReviewScope; withLink?: 
   );
 }
 
-function Round({ items, scope }: { items: ResolvedReviewItem[]; scope: ReviewScope }) {
+function Round({
+  items,
+  capped,
+  scope,
+  onNextRound,
+}: {
+  items: ResolvedReviewItem[];
+  /** Die Runde ist kürzer als die Liste fälliger Karten (Einstellung „Höchstens …“). */
+  capped: boolean;
+  scope: ReviewScope;
+  onNextRound: () => void;
+}) {
   const review = useReviewCard();
   const due = useDueCards();
+  const allDue = due.data === undefined ? [] : resolveReviewItems(due.data, reviewLookup);
   // Nach dem Neuladen noch etwas fällig (in anderen Themen)? Dann gibt es einen Weg dorthin.
-  const moreDue = due.data !== undefined && resolveReviewItems(due.data, reviewLookup).length > 0;
+  const moreDue = allDue.length > 0;
+  // Nach einer gekappten Runde: was in diesem Bereich jetzt noch fällig ist.
+  const leftInScope = capped ? filterByScope(allDue, scope).length : 0;
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [known, setKnown] = useState(0);
@@ -238,8 +291,18 @@ function Round({ items, scope }: { items: ResolvedReviewItem[]; scope: ReviewSco
             </li>
           </ul>
         </Card>
+        {leftInScope > 0 && (
+          <p className="review-left">
+            <Icon name="cards" /> Noch {dueCountText(leftInScope)} fällig
+          </p>
+        )}
         <div className="review-end">
-          <Link to="/" className="btn btn-primary">
+          {leftInScope > 0 && (
+            <Button variant="primary" onClick={onNextRound}>
+              Nächste Runde
+            </Button>
+          )}
+          <Link to="/" className={`btn ${leftInScope > 0 ? 'btn-secondary' : 'btn-primary'}`}>
             Zu Heute
           </Link>
           {scope.kind !== 'all' && moreDue && (
@@ -308,3 +371,5 @@ function Round({ items, scope }: { items: ResolvedReviewItem[]; scope: ReviewSco
     </div>
   );
 }
+
+const dueCountText = (n: number) => (n === 1 ? '1 Karte' : `${n} Karten`);

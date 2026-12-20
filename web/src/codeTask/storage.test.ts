@@ -53,3 +53,58 @@ describe('Entwurf im Browser-Speicher', () => {
     expect(() => writeDraft(throwingItems, 't', { code: '', passed: false })).not.toThrow();
   });
 });
+
+describe('clearDrafts', () => {
+  it('löscht genau die Entwürfe dieses Versuchs, nicht die der Mini-Einheit', async () => {
+    const { clearDrafts } = await import('./storage');
+    const { fakeStorage } = await import('../settings/fakeStorage');
+    const { data, storage } = fakeStorage({
+      'hub-code:A-005-code-01': '{}',
+      'hub-code:A-005-code-12': '{}',
+      'hub-code:A-005.1-code-01': '{}',
+      'hub-code:A-0050-code-01': '{}',
+      'hub-code:XA-005-code-01': '{}',
+      'hub-modus': 'hell',
+    });
+    clearDrafts(storage, 'A-005');
+    expect([...data.keys()].sort()).toEqual([
+      'hub-code:A-005.1-code-01',
+      'hub-code:A-0050-code-01',
+      'hub-code:XA-005-code-01',
+      'hub-modus',
+    ]);
+  });
+
+  it('Punkte in der ID gelten wörtlich', async () => {
+    const { clearDrafts } = await import('./storage');
+    const { fakeStorage } = await import('../settings/fakeStorage');
+    const { data, storage } = fakeStorage({ 'hub-code:A-005.1-code-01': '{}', 'hub-code:A-005x1-code-01': '{}' });
+    clearDrafts(storage, 'A-005.1');
+    expect([...data.keys()]).toEqual(['hub-code:A-005x1-code-01']);
+  });
+
+  it('gesperrter Speicher: keine Ausnahme', async () => {
+    const { clearDrafts } = await import('./storage');
+    const { blocked } = await import('../settings/fakeStorage');
+    expect(() => clearDrafts(blocked, 'A-005')).not.toThrow();
+  });
+});
+
+describe('clearAllDrafts und countDrafts', () => {
+  it('zählt je Versuch genau, ohne ID alle; löscht alle Entwürfe, sonst nichts', async () => {
+    const { clearAllDrafts, countDrafts } = await import('./storage');
+    const { blocked, fakeStorage } = await import('../settings/fakeStorage');
+    const { data, storage } = fakeStorage({
+      'hub-code:A-005-code-01': '{}',
+      'hub-code:A-005.1-code-01': '{}',
+      'hub-modus': 'hell',
+      'hub-lernrunde-max': '10',
+    });
+    expect(countDrafts(storage, 'A-005')).toBe(1);
+    expect(countDrafts(storage)).toBe(2);
+    clearAllDrafts(storage);
+    expect([...data.keys()].sort()).toEqual(['hub-lernrunde-max', 'hub-modus']);
+    expect(countDrafts(blocked)).toBe(0);
+    expect(() => clearAllDrafts(blocked)).not.toThrow();
+  });
+});

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   AllNotesResponse,
   ApiErrorBody,
+  BackupServerData,
   ApiErrorCode,
   NotesBody,
   NotesResponse,
@@ -285,6 +286,25 @@ export function useReviewCard() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: queryKeys.state });
       void qc.invalidateQueries({ queryKey: queryKeys.reviewAny });
+    },
+  });
+}
+
+/** Alles vom Server für die Sicherung; frisch bei jedem Aufruf, nicht aus dem Cache. */
+export function fetchBackupServerData(): Promise<BackupServerData> {
+  return apiFetch<BackupServerData>('/export');
+}
+
+/** Zurücksetzen: ein Versuch (genau diese ID) oder alles. Danach gilt jeder Cache als veraltet. */
+export function useResetProgress() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (target: { projectId: string } | 'all') =>
+      apiFetch<void>(target === 'all' ? '/progress' : `/projects/${enc(target.projectId)}/progress`, {
+        method: 'DELETE',
+      }),
+    onSuccess: () => {
+      void qc.invalidateQueries();
     },
   });
 }

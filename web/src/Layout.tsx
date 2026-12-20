@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
-import { applyMode, effectiveMode, saveMode, type Mode } from './theme.js';
+import { DARK_QUERY, MODE_EVENT, effectiveMode, saveChoice, type Mode } from './theme.js';
 import { Icon } from './design/components/Icon';
 import { HOME, NOTES, PATH, REVIEW, type NavItem } from './shell/nav';
 import { browserStorage, readRail, writeRail } from './shell/rail';
@@ -13,11 +13,18 @@ const DESKTOP = '(min-width: 768px)';
 function useMode() {
   const [mode, setMode] = useState<Mode>(effectiveMode);
   const next: Mode = mode === 'dunkel' ? 'hell' : 'dunkel';
-  const toggle = () => {
-    applyMode(next);
-    saveMode(next);
-    setMode(next);
-  };
+  // Hält mit der Seite „Einstellungen“ und, bei „wie das System“, mit dem System Schritt.
+  useEffect(() => {
+    const sync = () => setMode(effectiveMode());
+    const system = window.matchMedia(DARK_QUERY);
+    window.addEventListener(MODE_EVENT, sync);
+    system.addEventListener('change', sync);
+    return () => {
+      window.removeEventListener(MODE_EVENT, sync);
+      system.removeEventListener('change', sync);
+    };
+  }, []);
+  const toggle = () => saveChoice(next);
   return { next, toggle };
 }
 
