@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { DARK_QUERY, MODE_EVENT, effectiveMode, saveChoice, type Mode } from './theme.js';
 import { Icon } from './design/components/Icon';
@@ -150,7 +150,10 @@ export function Layout() {
           onToggleMode={mode.toggle}
         />
         <main id="inhalt" ref={mainRef} className="shell-main" tabIndex={-1}>
-          <Outlet />
+          {/* Die Seiten laden beim ersten Aufruf nach; bis dahin ein Ladezustand statt einer leeren Fläche. */}
+          <Suspense fallback={<p className="muted">Lädt …</p>}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
       <div className="shell-tabbar" inert={drawerOpen}>
