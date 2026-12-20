@@ -1,12 +1,12 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { Icon } from '../design/components/Icon';
-import { EXTRA_LINKS, NAV } from './nav';
+import { EXTRA_LINKS, NAV, SETTINGS } from './nav';
 import { useServerStatus } from './useServerStatus';
 
 /**
  * Die Seitenleiste: oben die Marke, dann die Bereiche, falls beim Bauen
- * gesetzt weitere Apps, unten die Statuskarte und das Einklappen.
+ * gesetzt weitere Apps, unten Einstellungen, die Statuskarte und das Einklappen.
  *
  * Ab 768 px steht sie fest links und lässt sich auf eine Schiene von 64 px
  * einklappen (12 px Rand, 10 px Polster, 20 px Icon – beim Einklappen
@@ -126,6 +126,10 @@ export function Sidebar({
       ) : null}
 
       <div className="sidebar-foot">
+        <NavLink to={SETTINGS.to} end={SETTINGS.end} className="sidebar-link" data-tip={SETTINGS.label}>
+          <Icon name={SETTINGS.icon} size={20} />
+          <Word>{SETTINGS.label}</Word>
+        </NavLink>
         <StatusCard />
         <button
           type="button"

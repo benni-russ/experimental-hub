@@ -24,3 +24,14 @@ export function writeRail(storage: StorageGetter<'setItem'>, rail: boolean): voi
     // Nicht merkbar: gilt nur bis zum Neuladen.
   }
 }
+
+/** Alle Schlüssel im Speicher; wirft, wenn der Speicher gesperrt ist. */
+export function storageKeys(storage: StorageGetter<'key' | 'length'>): string[] {
+  const s = storage();
+  const keys: string[] = [];
+  for (let i = 0; i < s.length; i++) {
+    const k = s.key(i);
+    if (k !== null) keys.push(k);
+  }
+  return keys;
+}

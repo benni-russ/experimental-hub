@@ -35,3 +35,5 @@
 @media (hover: hover) and (pointer: fine) {
   .review-hint { display: block; }
 }
+.review-left { display: flex; align-items: center; gap: var(--abstand-2); font-weight: 500; }
+.review-limit-hint a { color: var(--farbe-akzent); }

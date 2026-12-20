@@ -1,0 +1,52 @@
+/* Einstellungen: vier Abschnitte untereinander, jeder mit Haarlinie oben.
+   Status nie nur über Farbe: Icon plus Wort. */
+.settings { max-width: 44rem; }
+.settings-section { display: grid; gap: var(--abstand-3); padding-top: var(--abstand-5); border-top: var(--linie); }
+.settings-section h2, .settings-section p { margin: 0; }
+.settings-section h2 { font-size: 1.15rem; }
+.settings-section > p { max-width: 60ch; }
+.settings .segmented { justify-self: start; max-width: 100%; }
+
+.settings-reset { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--abstand-3); }
+.settings-field { display: grid; gap: var(--abstand-1); flex: 1 1 16rem; min-width: 0; }
+.settings-field > label { font-weight: var(--gewicht-mittel); }
+.settings-select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--abstand-2) var(--abstand-3);
+  border: 1px solid var(--farbe-rahmen-stark);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.settings-status { display: flex; align-items: center; gap: var(--abstand-2); min-height: 1.5em; color: var(--farbe-text-gedaempft); font-size: 0.95rem; }
+.settings-status:empty { display: none; }
+.settings-status-ok .icon { color: var(--farbe-erfolg); }
+.settings-status-error { color: var(--farbe-fehler); font-weight: var(--gewicht-mittel); }
+.settings-error { margin: 0; color: var(--farbe-fehler); font-weight: var(--gewicht-mittel); }
+
+/* Bestätigungsdialog: Kartenweiß, 16 px Radius, Schatten mittel, dunkler Schleier. */
+.settings-dialog {
+  width: min(32rem, calc(100vw - 2 * var(--abstand-4)));
+  max-height: calc(100dvh - 2 * var(--abstand-4));
+  overflow: auto;
+  padding: var(--abstand-5);
+  border: var(--linie);
+  border-radius: var(--radius-gross);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  box-shadow: var(--schatten-mittel);
+}
+/* ::backdrop erbt Variablen erst in neuen Engines; deshalb fest, in beiden Modi dunkel. */
+.settings-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.settings .settings-dialog > * { margin: 0 0 var(--abstand-3); }
+.settings .settings-dialog > :last-child { margin-bottom: 0; }
+.settings .settings-dialog h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+.settings-dialog ul { padding-left: 1.25rem; display: grid; gap: var(--abstand-1); }
+.settings-dialog-hint { display: flex; align-items: flex-start; gap: var(--abstand-2); font-weight: var(--gewicht-mittel); }
+.settings-dialog-hint .icon { flex: none; margin-top: 0.2em; color: var(--farbe-info); }
+.settings-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--abstand-2); }
+.settings-dialog-actions .btn { flex: 1 1 auto; }

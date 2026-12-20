@@ -377,6 +377,13 @@ Stile in `src/shell/shell.css`, die Bereiche einmal in `src/shell/nav.ts`. Grenz
 
 **Sprunglink:** „Zum Inhalt springen“ erscheint beim ersten Tab oben links und springt hinter die Leisten in den Inhalt.
 
+### Einstellungen (`/einstellungen`, `Settings`)
+Stile in `src/pages/settings.css`. Eintrag „Einstellungen“ mit neuem Icon `settings` (Zahnrad, acht Zähne, Nabe) im Fuß der Seitenleiste über der Statuskarte, eingeklappt mit Tooltip; mobil kein eigener Reiter, sondern über das Menü (dieselbe Leiste als Schublade). Die Seite hat vier Abschnitte untereinander, jeder mit Haarlinie oben und 24 px Luft, höchstens 44rem breit: **Darstellung** (Segmentschalter „Hell“ · „Dunkel“ · „Wie das System“; „Wie das System“ entfernt `hub-modus`, jede Wahl meldet sich als Ereignis `hub-modus` auf `window`, damit der Schnellschalter oben Schritt hält), **Lernrunde** („Höchstens … Karten je Runde“ 10 · 20 · 30 · Alle, `hub-lernrunde-max`), **Daten sichern** (Zweitknopf mit neuem Icon `download`, „Als Datei herunterladen“) und **Lernstand zurücksetzen** (Auswahlfeld 44 px wie Eingabefelder, „Alles“ und die begonnenen Versuche in Lernpfad-Reihenfolge, Mini-Einheiten als eigene Einträge; Zweitknopf „Zurücksetzen …“ mit Papierkorb). Rückmeldungen stehen in einer Statuszeile (`role="status"`) mit Haken bzw. Kreuz vor dem Satz, nie nur Farbe. Gesperrter Browser-Speicher: Vorgaben, die Wahl gilt bis zum Neuladen.
+
+**Bestätigungsdialog:** natives `<dialog>` mit `showModal` (Rest inert, Esc bricht ab), Kartenweiß, Haarlinie, 16 px Radius, Schatten mittel, Schleier Schwarz zu 50 % (fest, weil `::backdrop` Variablen nicht überall erbt), höchstens 32rem. Überschrift „Zurücksetzen: …?“, dann die Liste dessen, was verschwindet, mit Zahlen aus der Sicherung (ohne Zahlen eine allgemeine Liste), was bleibt, und der Hinweis mit Info-Icon, vorher zu sichern. Knöpfe: „Erst sichern“ (leise), „Abbrechen“ (zweit, hat zuerst den Fokus), „Endgültig zurücksetzen“ (gefüllt).
+
+**Gekappte Lernrunde:** Steht eine Höchstzahl, heißt der Startknopf „10 Karten lernen“, darunter ein gedämpfter Hinweis mit Link zu den Einstellungen. Am Ende steht „Noch n Karten fällig“ (Karten-Icon, 500) und „Nächste Runde“ als gefüllter Knopf; „Zu Heute“ wird dann zum Zweitknopf.
+
 ### Tasten (`Kbd`)
 `<kbd class="kbd">`: Kartenweiß, 1-px-Rahmen in `rahmen-stark`, unten 2 px plus feiner Schatten (wirkt drückbar), 6 px Radius, Monospace in 0,9em der Umgebung, Polster 0,1em × 0,5em, mindestens 1,9em breit, mit tabellarischen Ziffern. Für Tastenhinweise im Text („Leertaste: Antwort zeigen“, „/“ im Suchfeld), nie als Knopf.
 

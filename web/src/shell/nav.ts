@@ -17,6 +17,8 @@ export const PATH: NavItem = { to: '/pfad', label: 'Lernpfad', icon: 'path', end
 export const REVIEW: NavItem = { to: '/lernrunde', label: 'Lernrunde', icon: 'cards', end: false };
 export const NOTES: NavItem = { to: '/notizen', label: 'Notizen', icon: 'note', end: false };
 export const NAV: NavItem[] = [HOME, PATH, REVIEW, NOTES];
+/** Im Fuß der Seitenleiste über der Statuskarte; mobil über das Menü, kein eigener Reiter. */
+export const SETTINGS: NavItem = { to: '/einstellungen', label: 'Einstellungen', icon: 'settings', end: false };
 
 /** Weitere Links außerhalb dieser App, beim Bauen gesetzt (siehe links.ts). */
 export const EXTRA_LINKS = parseLinks(import.meta.env.VITE_LINKS as string | undefined);

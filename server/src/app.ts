@@ -4,6 +4,7 @@ import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import { existsSync } from 'node:fs';
 import { ZodError } from 'zod';
 import { ApiError } from './lib/errors.js';
+import { backupRoutes } from './routes/backup.js';
 import { ownCardsRoutes } from './routes/ownCards.js';
 import { projectsRoutes } from './routes/projects.js';
 import { quizRoutes } from './routes/quiz.js';
@@ -55,6 +56,7 @@ export function buildApp(db: Database.Database, opts: BuildAppOptions = {}): Fas
   app.register(quizRoutes(db, now));
   app.register(ownCardsRoutes(db, now));
   app.register(reviewRoutes(db, now));
+  app.register(backupRoutes(db));
 
   const serveWeb = opts.webDist !== undefined && existsSync(opts.webDist);
   if (serveWeb) {

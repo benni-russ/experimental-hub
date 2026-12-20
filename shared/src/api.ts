@@ -111,3 +111,33 @@ export interface ReviewResponse {
   box: number;
   dueAt: string;
 }
+
+// Sicherung (GET /api/export): je Tabelle alle Zeilen, Spalten in camelCase.
+// Das Format ist für ein späteres Einspielen gedacht; Felder nur ergänzen.
+
+export interface BackupQuizAttempt extends QuizAttempt {
+  id: number;
+}
+
+export interface BackupOwnCard extends OwnCardBody {
+  id: number;
+  createdAt: string;
+}
+
+export interface BackupCardState {
+  cardId: string;
+  projectId: string;
+  box: number;
+  dueAt: string;
+  lastReviewedAt: string | null;
+}
+
+export interface BackupServerData {
+  schemaVersion: number;
+  progress: ProgressEntry[];
+  notes: ProjectNotes[];
+  reflections: ReflectionAnswer[];
+  quizAttempts: BackupQuizAttempt[];
+  ownCards: BackupOwnCard[];
+  cardState: BackupCardState[];
+}
