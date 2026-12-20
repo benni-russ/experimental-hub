@@ -215,7 +215,7 @@ export const meta: ContentMeta = {
       title: 'Hypothese auf Pflichtteile prüfen',
       prompt:
         'Schreib `checkHypothesis(h)`. `h` hat die Felder `because` (Weil …), `believe` (glauben wir, dass …) und `measure` (messbar an …).\n\n' +
-        'Gib eine Liste von Hinweisen zurück, in dieser Reihenfolge: `"missing-because"`, wenn `because` kein Wort mit mindestens drei Zeichen enthält; `"missing-measure"`, wenn das für `measure` gilt; ' +
+        'Gib eine Liste von Hinweisen zurück, in dieser Reihenfolge: `"missing-because"`, wenn `because` kein Wort mit mindestens drei Zeichen enthält; `"missing-believe"`, wenn das für `believe` gilt; `"missing-measure"`, wenn es für `measure` gilt; ' +
         '`"two-changes"`, wenn `believe` eines der Wörter `und`, `sowie`, `außerdem`, `zusätzlich` oder `gleichzeitig` als eigenes Wort enthält (Groß- und Kleinschreibung egal). ' +
         'Wörter trennst du an allem, was kein Buchstabe und keine Ziffer ist; „Kunden“ enthält also kein eigenes „und“. Ist alles da, ist die Liste leer. Der Code endet mit `return { checkHypothesis };`.',
       starter: lines('function checkHypothesis(h) {', '  const issues = [];', '  return issues;', '}', '', 'return { checkHypothesis };'),
@@ -238,6 +238,7 @@ export const meta: ContentMeta = {
         'function checkHypothesis(h) {',
         '  const issues = [];',
         '  if (!hasContent(h.because)) issues.push("missing-because");',
+        '  if (!hasContent(h.believe)) issues.push("missing-believe");',
         '  if (!hasContent(h.measure)) issues.push("missing-measure");',
         '  if (words(h.believe).some((w) => JOINING.includes(w))) issues.push("two-changes");',
         '  return issues;',

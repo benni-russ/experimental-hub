@@ -10,10 +10,11 @@ export interface Hypothesis {
   measure: string;
 }
 
-export type HypothesisIssue = 'missing-because' | 'missing-measure' | 'two-changes';
+export type HypothesisIssue = 'missing-because' | 'missing-believe' | 'missing-measure' | 'two-changes';
 
 export const HYPOTHESIS_HINTS: Record<HypothesisIssue, string> = {
   'missing-because': 'Es fehlt der Grund: Was hast du beobachtet, das für die Änderung spricht?',
+  'missing-believe': 'Es fehlt die Vermutung: Welche eine Änderung soll was bewirken?',
   'missing-measure': 'Es fehlt die Messgröße: An welcher Kennzahl siehst du, ob die Vermutung stimmt?',
   'two-changes': 'Das klingt nach zwei Änderungen auf einmal. Ein Test kann dann nicht sagen, welche gewirkt hat.',
 };
@@ -42,6 +43,7 @@ const hasContent = (text: string) => words(text).some((w) => w.length >= 3);
 export function checkHypothesis(h: Hypothesis): HypothesisIssue[] {
   const issues: HypothesisIssue[] = [];
   if (!hasContent(h.because)) issues.push('missing-because');
+  if (!hasContent(h.believe)) issues.push('missing-believe');
   if (!hasContent(h.measure)) issues.push('missing-measure');
   if (words(h.believe).some((w) => JOINING_WORDS.includes(w))) issues.push('two-changes');
   return issues;

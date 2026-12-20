@@ -69,6 +69,8 @@ describe('A-005 Musterlösungen gegen den Kern', () => {
     const cases: Hypothesis[] = [
       EXAMPLE_HYPOTHESIS,
       { ...EXAMPLE_HYPOTHESIS, because: '' },
+      { ...EXAMPLE_HYPOTHESIS, believe: '' },
+      { because: '', believe: '–', measure: '' },
       { ...EXAMPLE_HYPOTHESIS, measure: 'ab' },
       { ...EXAMPLE_HYPOTHESIS, believe: 'Bilder und Preis' },
       { ...EXAMPLE_HYPOTHESIS, believe: 'mehr Kunden' },
@@ -133,6 +135,11 @@ describe('A-005 Prüfungen erkennen typische Fehler', () => {
   it('checkHypothesis: nur leer geprüft', async () => {
     const names = await failed(checks03, mutate(2, 'return words(text).some((w) => w.length >= 3);', 'return text.trim().length > 0;'));
     expect(names).toContain('Nur Füllzeichen und kurze Wörter zählen nicht');
+  });
+
+  it('checkHypothesis: Mittelteil nicht geprüft', async () => {
+    const names = await failed(checks03, mutate(2, '  if (!hasContent(h.believe)) issues.push("missing-believe");\n', ''));
+    expect(names).toContain('Mittelteil fehlt');
   });
 
   it('checkHypothesis: Groß- und Kleinschreibung nicht beachtet', async () => {

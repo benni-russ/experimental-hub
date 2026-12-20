@@ -34,6 +34,7 @@ const module: CheckModule = {
   checks: [
     expectIssues('Vollständige Hypothese: keine Hinweise', GOOD, []),
     expectIssues('Grund fehlt', { ...GOOD, because: '' }, ['missing-because']),
+    expectIssues('Mittelteil fehlt', { ...GOOD, believe: '' }, ['missing-believe']),
     expectIssues('Messgröße nur aus Leerzeichen', { ...GOOD, measure: '   ' }, ['missing-measure']),
     expectIssues('Nur Füllzeichen und kurze Wörter zählen nicht', { ...GOOD, because: '… ?', measure: 'x y' }, ['missing-because', 'missing-measure']),
     expectIssues('„und“ verbindet zwei Änderungen', { ...GOOD, believe: 'größere Bilder und ein neuer Preis mehr Käufe bringen' }, ['two-changes']),
@@ -44,6 +45,7 @@ const module: CheckModule = {
       'missing-measure',
       'two-changes',
     ]),
+    expectIssues('Alle drei Felder leer', { because: '', believe: '', measure: '' }, ['missing-because', 'missing-believe', 'missing-measure']),
   ],
 };
 

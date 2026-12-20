@@ -25,15 +25,17 @@ const exportData = {
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 let calls: { method: string; url: string }[] = [];
+let deleteStatus = 204;
 
 function stubFetch() {
   calls = [];
+  deleteStatus = 204;
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string, init?: RequestInit) => {
       const method = init?.method ?? 'GET';
       calls.push({ method, url });
-      if (method === 'DELETE') return new Response(null, { status: 204 });
+      if (method === 'DELETE') return deleteStatus === 204 ? new Response(null, { status: 204 }) : Response.json({ error: 'weg' }, { status: deleteStatus });
       if (url.endsWith('/api/state')) {
         return Response.json({ progress: exportData.progress, answeredReflections: [], dueCount: 0 });
       }
@@ -153,5 +155,62 @@ describe('Einstellungen', () => {
     expect(localStorage.getItem('hub-code:A-001.1-code-01')).toBe('{}');
     expect(el.querySelector('dialog')).toBeNull();
     expect(el.textContent).toContain('ist zurückgesetzt');
+  });
+
+  async function openDialog(el: HTMLElement, id = 'A-001') {
+    const select = el.querySelector('select') as HTMLSelectElement;
+    await act(async () => {
+      select.value = id;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await act(async () => button(el, 'Zurücksetzen …').click());
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    return el.querySelector('dialog') as HTMLDialogElement;
+  }
+  const settle = () =>
+    act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+
+  it('Abbrechen gibt den Fokus an den auslösenden Knopf zurück', async () => {
+    const el = await render();
+    const dialog = await openDialog(el);
+    await act(async () => button(dialog, 'Abbrechen').click());
+    expect(el.querySelector('dialog')).toBeNull();
+    expect(document.activeElement).toBe(button(el, 'Zurücksetzen …'));
+  });
+
+  it('Esc gibt den Fokus an den auslösenden Knopf zurück', async () => {
+    const el = await render();
+    const dialog = await openDialog(el);
+    await act(async () => {
+      dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    });
+    expect(el.querySelector('dialog')).toBeNull();
+    expect(document.activeElement).toBe(button(el, 'Zurücksetzen …'));
+  });
+
+  it('nach dem Zurücksetzen steht der Fokus auf der Statusmeldung', async () => {
+    const el = await render();
+    const dialog = await openDialog(el);
+    await act(async () => button(dialog, 'Endgültig zurücksetzen').click());
+    await settle();
+    expect(el.querySelector('dialog')).toBeNull();
+    expect(document.activeElement?.getAttribute('role')).toBe('status');
+    expect(document.activeElement?.textContent).toContain('ist zurückgesetzt');
+  });
+
+  it('404 beim Zurücksetzen: Erfolg und frischer Lernstand vom Server', async () => {
+    deleteStatus = 404;
+    const el = await render();
+    const dialog = await openDialog(el);
+    const before = calls.filter((c) => c.method === 'GET' && c.url.endsWith('/api/state')).length;
+    await act(async () => button(dialog, 'Endgültig zurücksetzen').click());
+    await settle();
+    await settle();
+    expect(el.textContent).toContain('ist zurückgesetzt');
+    expect(calls.filter((c) => c.method === 'GET' && c.url.endsWith('/api/state')).length).toBeGreaterThan(before);
   });
 });

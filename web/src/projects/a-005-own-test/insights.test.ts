@@ -105,6 +105,58 @@ describe('Simulator: Erkenntnis über alle Schalter, Effekte und Startwerte', ()
   });
 });
 
+describe('Simulator: Erkenntnis passt zur Abgleichstabelle', () => {
+  it('„unauffällig“ nur, wenn keine Quelle die Schwelle reißt', () => {
+    for (const input of [EXAMPLE_PLAN, SMALL]) {
+      for (const faults of combos) {
+        for (const effect of PLAN_GRID.trueEffect) {
+          for (const seed of SEEDS) {
+            const r = simulateTest(input, effect, faults, seed)!;
+            const { text } = simulationInsight(r, input.mdeRel);
+            const anyCheck = (['tool', 'ga4'] as const).some((s) => r.reconcile[s].visitors.verdict === 'check' || r.reconcile[s].orders.verdict === 'check');
+            const where = `${JSON.stringify(input)} ${faults.join('+')} ${effect} ${seed}`;
+            if (text.includes('unauffällig')) expect(anyCheck, where).toBe(false);
+            if (anyCheck && r.verdict !== 'broken') expect(text, where).toMatch(/GA4|Werkzeug/);
+          }
+        }
+      }
+    }
+  });
+
+  it('Flackern + Adblocker (Beispiel, +10 %, Seed 11): nennt die Abweichung von GA4', () => {
+    const r = simulateTest(EXAMPLE_PLAN, 10, ['flicker', 'adblock'], 11)!;
+    expect(r.reconcile.ga4.visitors.verdict).toBe('check');
+    const { title, text } = simulationInsight(r, EXAMPLE_PLAN.mdeRel);
+    expect(title).toBe('Flackern verwässert');
+    expect(text).not.toContain('unauffällig');
+    expect(text).toContain(formatDeviation(r.reconcile.ga4.visitors));
+  });
+});
+
+describe('Simulator: Häufigkeiten in den Erkenntnissen', () => {
+  const base = simulateTest(EXAMPLE_PLAN, 0, [], SEEDS[0])!;
+  const fake = (over: Partial<typeof base>) => ({ ...base, ...over });
+
+  it('Fehlalarm: einseitig etwa jeder vierzigste Lauf bei wahrem Effekt 0, sonst seltener', () => {
+    for (const verdict of ['better', 'worse'] as const) {
+      const zero = simulationInsight(fake({ verdict, effectiveEffect: 0, trueEffect: 0 }), 10);
+      expect(zero.title).toBe('Fehlalarm');
+      expect(zero.text).toContain('vierzigsten');
+      expect(zero.text).not.toContain('zwanzigsten');
+      const opposite = simulationInsight(fake({ verdict, effectiveEffect: verdict === 'better' ? -10 : 10, trueEffect: verdict === 'better' ? -10 : 10 }), 10);
+      expect(opposite.title).toBe('Fehlalarm');
+      expect(opposite.text).toContain('seltener');
+      expect(opposite.text).not.toContain('zwanzigsten');
+    }
+  });
+
+  it('Übersehen: höchstens etwa jeder fünfte Lauf', () => {
+    const r = simulationInsight(fake({ verdict: 'none', effectiveEffect: 10, trueEffect: 10 }), 10);
+    expect(r.title).toBe('Übersehen');
+    expect(r.text).toContain('höchstens etwa jedem fünften Lauf');
+  });
+});
+
 describe('Notizen je Quelle', () => {
   it('nennen Fehlerquellen nur, wenn sie an sind, und kennzeichnen erfundene Werte', () => {
     expect(sourceNotes('tool', [])).toHaveLength(1);
@@ -112,6 +164,10 @@ describe('Notizen je Quelle', () => {
     expect(sourceNotes('ga4', [])[0]).toContain('−3 %');
     expect(sourceNotes('ga4', ['adblock']).join(' ')).toContain('−8 %');
     expect(sourceNotes('shop', ['flicker', 'beforeConsent'])).toHaveLength(3);
+    // GA4 zählt ohne Einwilligung nicht mit: keine Behauptung, alle drei zählten die Verschobenen gleich.
+    const consent = sourceNotes('shop', ['beforeConsent']).join(' ');
+    expect(consent).not.toMatch(/alle drei Quellen zählen/i);
+    expect(consent).toContain('SRM');
     for (const s of ['tool', 'ga4'] as const) for (const n of sourceNotes(s, ['doubleEvent', 'adblock'])) expect(n).toContain('erfunden');
   });
 });

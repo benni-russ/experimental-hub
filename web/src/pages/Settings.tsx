@@ -1,5 +1,5 @@
 import type { BackupServerData } from '@hub/shared';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type Ref } from 'react';
 import { fetchBackupServerData, useAppState, useResetProgress } from '../api';
 import { clearAllDrafts, clearDrafts, countDrafts } from '../codeTask/storage';
 import { Button } from '../design/components/Button';
@@ -104,9 +104,14 @@ function ReviewRound() {
 
 type Status = { tone: 'ok' | 'error'; text: string } | null;
 
-function StatusLine({ status }: { status: Status }) {
+function StatusLine({ status, ref }: { status: Status; ref?: Ref<HTMLParagraphElement> }) {
   return (
-    <p className={`settings-status${status ? ` settings-status-${status.tone}` : ''}`} role="status">
+    <p
+      ref={ref}
+      className={`settings-status${status ? ` settings-status-${status.tone}` : ''}`}
+      role="status"
+      tabIndex={ref ? -1 : undefined}
+    >
       {status ? (
         <>
           <Icon name={status.tone === 'ok' ? 'check' : 'cross'} /> {status.text}
@@ -171,6 +176,20 @@ function Reset() {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>(null);
   const selectId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  // Wohin der Fokus geht, sobald der Dialog weg ist; sonst landet er auf <body>.
+  const focusAfterClose = useRef<'trigger' | 'status' | null>(null);
+  useEffect(() => {
+    if (open || !focusAfterClose.current) return;
+    const where = focusAfterClose.current;
+    focusAfterClose.current = null;
+    (where === 'status' ? statusRef : triggerRef).current?.focus();
+  }, [open]);
+  const cancel = () => {
+    focusAfterClose.current = 'trigger';
+    setOpen(false);
+  };
 
   // Nur Versuche mit Lernstand, in der Reihenfolge des Lernpfads; Unbekanntes hinten.
   const started = new Set((state.data?.progress ?? []).map((p) => p.projectId));
@@ -191,6 +210,8 @@ function Reset() {
         if (ok) {
           if (chosen === ALL) clearAllDrafts(browserStorage);
           else clearDrafts(browserStorage, chosen);
+          // Der auslösende Knopf ist danach gesperrt; die Meldung sagt, was passiert ist.
+          focusAfterClose.current = 'status';
           setOpen(false);
           setTarget('');
           setStatus({
@@ -229,6 +250,7 @@ function Reset() {
           </div>
           <div>
             <Button
+              ref={triggerRef}
               variant="secondary"
               disabled={value === ''}
               onClick={() => {
@@ -242,7 +264,7 @@ function Reset() {
           </div>
         </div>
       )}
-      <StatusLine status={status} />
+      <StatusLine status={status} ref={statusRef} />
       {open && value !== '' ? (
         <ConfirmReset
           projectId={value === ALL ? undefined : value}
@@ -250,7 +272,7 @@ function Reset() {
           pending={reset.isPending}
           error={reset.isError && !('status' in reset.error && reset.error.status === 404) ? reset.error.message : null}
           onConfirm={confirm}
-          onCancel={() => setOpen(false)}
+          onCancel={cancel}
         />
       ) : null}
     </section>
@@ -259,7 +281,8 @@ function Reset() {
 
 /**
  * Modaler Bestätigungsdialog (natives <dialog>): Esc und „Abbrechen“ schließen,
- * der Fokus steht zuerst auf „Abbrechen“, der Rest der Seite ist inert.
+ * der Fokus steht zuerst auf „Abbrechen“, der Rest der Seite ist inert. Wohin er
+ * danach geht, entscheidet Reset.
  */
 function ConfirmReset({
   projectId,

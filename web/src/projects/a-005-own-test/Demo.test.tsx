@@ -90,6 +90,16 @@ describe('A-005 Demo', () => {
     expect(section(el, 'hypothesis').querySelectorAll('.ot-issues .icon').length).toBe(2);
   });
 
+  it('Hypothese: leeres Mittelfeld meldet die fehlende Vermutung statt „Alle drei Teile sind da“', async () => {
+    const el = await render();
+    const [, believe] = fields(el);
+    await type(believe!, '');
+    expect(section(el, 'hypothesis').textContent).toContain('Es fehlt die Vermutung');
+    const list = section(el, 'hypothesis').querySelector('.ot-issues')!;
+    expect(list.textContent).toContain('Es fehlt die Vermutung');
+    expect(list.textContent).not.toContain('Alle drei Teile sind da');
+  });
+
   it('Planer: Randwerte ohne NaN oder Infinity, Warnung über 8 Wochen', async () => {
     const el = await render();
     const [base, mde, visits, share] = ranges(el, 'plan');

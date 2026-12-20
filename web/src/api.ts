@@ -295,7 +295,7 @@ export function fetchBackupServerData(): Promise<BackupServerData> {
   return apiFetch<BackupServerData>('/export');
 }
 
-/** Zurücksetzen: ein Versuch (genau diese ID) oder alles. Danach gilt jeder Cache als veraltet. */
+/** Zurücksetzen: ein Versuch (genau diese ID) oder alles. Danach gilt jeder Cache als veraltet, auch nach einem Fehler. */
 export function useResetProgress() {
   const qc = useQueryClient();
   return useMutation({
@@ -303,7 +303,8 @@ export function useResetProgress() {
       apiFetch<void>(target === 'all' ? '/progress' : `/projects/${enc(target.projectId)}/progress`, {
         method: 'DELETE',
       }),
-    onSuccess: () => {
+    // Auch bei Fehlern (404 heißt: schon weg) ist der Stand im Cache nicht mehr sicher.
+    onSettled: () => {
       void qc.invalidateQueries();
     },
   });

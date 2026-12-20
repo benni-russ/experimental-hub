@@ -72,7 +72,10 @@ export function sourceNotes(source: 'shop' | 'tool' | 'ga4', faults: Fault[]): s
   if (source === 'shop') {
     const notes = ['Bezugsquelle: Jede Bestellung ist mit ihrer Variante gespeichert.'];
     if (has('flicker')) notes.push('Flackern: Auch der Shop sieht nur den kleineren Effekt. Kein Abgleich deckt das auf.');
-    if (has('beforeConsent')) notes.push('Zuteilung vor Einwilligung: Alle drei Quellen zählen die zusätzlichen A-Besucher gleich. Nur die SRM-Prüfung bemerkt es.');
+    if (has('beforeConsent'))
+      notes.push(
+        'Zuteilung vor Einwilligung: Die zusätzlichen A-Besucher fehlen in B, in der Summe zählt jede Quelle so viele wie vorher. GA4 fehlen Besucher ohne Einwilligung schon in der Grundabweichung. Der Abgleich bleibt deshalb ruhig, nur die SRM-Prüfung bemerkt es.',
+      );
     return notes;
   }
   if (source === 'tool') {
@@ -109,6 +112,16 @@ export function measuredEffect(r: SimulationResult): number {
   return rateA > 0 ? (rateB / rateA - 1) * 100 : 0;
 }
 
+/**
+ * Wie oft ein Intervall bei 95 % Sicherheit auf einer bestimmten Seite von 0 liegt, obwohl der Effekt dort nicht ist:
+ * einseitig 2,5 % bei wahrem Effekt 0, bei umgekehrtem Vorzeichen noch seltener.
+ */
+function falseAlarmRate(effectiveEffect: number): string {
+  return effectiveEffect === 0
+    ? 'Bei wahrem Effekt 0 passiert das bei 95 % Sicherheit in etwa jedem vierzigsten Lauf in diese Richtung.'
+    : 'Bei wahrem Effekt 0 passiert das bei 95 % Sicherheit in etwa jedem vierzigsten Lauf in diese Richtung, bei einem Effekt in die Gegenrichtung noch seltener.';
+}
+
 /** Erkenntnis zum Lauf, nach Vorrang: kaputte Aufteilung, doppelte Zählung, Flackern, Adblocker, Ergebnis. */
 export function simulationInsight(r: SimulationResult, mdeRel: number): { title: string; text: string } {
   const has = (f: Fault) => r.faults.includes(f);
@@ -131,9 +144,21 @@ export function simulationInsight(r: SimulationResult, mdeRel: number): { title:
     };
   }
   if (has('flicker') && r.trueEffect !== 0) {
+    // Flackern selbst verschiebt keine Quelle; reißt eine trotzdem die Schwelle, sagt der Satz das.
+    const ga4 = r.reconcile.ga4;
+    const ga4Off = ga4.visitors.verdict === 'check' || ga4.orders.verdict === 'check';
+    const toolOff = r.reconcile.tool.visitors.verdict === 'check' || r.reconcile.tool.orders.verdict === 'check';
+    const reconcile =
+      !ga4Off && !toolOff
+        ? 'Das Flackern trifft alle drei Quellen gleich, der Abgleich bleibt unauffällig.'
+        : `Das Flackern trifft alle drei Quellen gleich und fällt im Abgleich nicht auf; ${
+            ga4Off
+              ? `dass GA4 bei den Besuchern um ${formatDeviation(ga4.visitors)} abweicht, kommt vom Adblocker.`
+              : 'die Abweichung im Werkzeug hat eine andere Ursache.'
+          }`;
     return {
       title: 'Flackern verwässert',
-      text: `Eingestellt sind ${formatEffect(r.trueEffect)}, bei den Besuchern kommen nur ${formatEffect(r.effectiveEffect)} an, weil ein Teil in B die alten Bilder sieht. Alle drei Quellen zählen gleich, der Abgleich bleibt unauffällig. Der Test unterschätzt die Idee. ${invented}`,
+      text: `Eingestellt sind ${formatEffect(r.trueEffect)}, bei den Besuchern kommen nur ${formatEffect(r.effectiveEffect)} an, weil ein Teil in B die alten Bilder sieht. ${reconcile} Der Test unterschätzt die Idee. ${invented}`,
     };
   }
   if (has('adblock')) {
@@ -148,12 +173,12 @@ export function simulationInsight(r: SimulationResult, mdeRel: number): { title:
   if (r.verdict === 'better') {
     return r.effectiveEffect > 0
       ? { title: 'Effekt gefunden', text: `Der wahre Effekt ist ${effect}, das Intervall liegt ganz über 0: Der Test findet ihn. ${invented}` }
-      : { title: 'Fehlalarm', text: `Der wahre Effekt ist ${effect}, trotzdem liegt das Intervall über 0. Das passiert bei 95 % Sicherheit in etwa jedem zwanzigsten Lauf. ${invented}` };
+      : { title: 'Fehlalarm', text: `Der wahre Effekt ist ${effect}, trotzdem liegt das Intervall über 0. ${falseAlarmRate(r.effectiveEffect)} ${invented}` };
   }
   if (r.verdict === 'worse') {
     return r.effectiveEffect < 0
       ? { title: 'Schaden erkannt', text: `Der wahre Effekt ist ${effect}, das Intervall liegt ganz unter 0: Die neuen Bilder schaden, und der Test zeigt es. ${invented}` }
-      : { title: 'Fehlalarm', text: `Der wahre Effekt ist ${effect}, trotzdem liegt das Intervall unter 0. Das passiert bei 95 % Sicherheit in etwa jedem zwanzigsten Lauf. ${invented}` };
+      : { title: 'Fehlalarm', text: `Der wahre Effekt ist ${effect}, trotzdem liegt das Intervall unter 0. ${falseAlarmRate(r.effectiveEffect)} ${invented}` };
   }
   if (r.effectiveEffect === 0) {
     return { title: 'Richtig: nichts gefunden', text: `Der wahre Effekt ist 0 %, das Intervall schließt 0 ein. Kein Unterschied ist hier die richtige Antwort. ${invented}` };
@@ -165,7 +190,7 @@ export function simulationInsight(r: SimulationResult, mdeRel: number): { title:
       }
     : {
         title: 'Übersehen',
-        text: `Der wahre Effekt ist ${effect} und damit mindestens so groß wie die geplanten ${mde}, trotzdem schließt das Intervall 0 ein. Bei 80 % Power passiert das in etwa jedem fünften Lauf. Länger laufen lassen ist danach keine Lösung, das wäre Peeking. ${invented}`,
+        text: `Der wahre Effekt ist ${effect} und damit mindestens so groß wie die geplanten ${mde}, trotzdem schließt das Intervall 0 ein. Bei mindestens 80 % Power passiert das in höchstens etwa jedem fünften Lauf. Länger laufen lassen ist danach keine Lösung, das wäre Peeking. ${invented}`,
       };
 }
 
