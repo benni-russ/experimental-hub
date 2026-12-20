@@ -13,15 +13,15 @@ läuft auf einem Raspberry Pi im Heimnetz.
 
 ## Was drin ist
 
-17 Versuche und 12 Mini-Einheiten in fünf Tracks:
+19 Versuche und 14 Mini-Einheiten in fünf Tracks:
 
 | Track | Versuche (Auswahl) |
 |---|---|
-| Experimentation & Data | Kleinster erkennbarer Unterschied (MDE), Konfidenzintervall, Sample Ratio Mismatch, Simpson-Paradoxon |
+| Experimentation & Data | Kleinster erkennbarer Unterschied (MDE), Konfidenzintervall, Sample Ratio Mismatch, Simpson-Paradoxon, Ein eigener Test von A bis Z |
 | Web & APIs | JSON API Explorer, HTTP Request Visualizer, Event Loop, GA4 Event Builder, Testing Playground |
 | Personalisierung | Rule Builder, Product Feed Inspector, Recommendation Demo |
 | Digital Experience | Accessibility Playground, Core Web Vitals, Conversion Funnel Simulator |
-| AI & Automation | Prompt → Structured JSON, KI als Coding-Co-Pilot |
+| AI & Automation | Prompt → Structured JSON, KI als Coding-Co-Pilot, RAG einfach visualisiert |
 
 <table>
   <tr>
@@ -59,7 +59,7 @@ Ein paar Details:
   eigenes CSS-Designsystem, Diagramme als selbst gezeichnete SVGs
 - Server: Fastify 5, Zod, SQLite (better-sqlite3) mit SQL-Migrationen. Ein
   einziger Node-Dienst liefert API und Oberfläche aus.
-- Tests: Vitest, rund 1.800 Tests. CI auf GitHub Actions bei jedem Push.
+- Tests: Vitest, rund 2.000 Tests. CI auf GitHub Actions bei jedem Push.
 - Betrieb: Raspberry Pi hinter Caddy, Zugriff nur aus dem eigenen Netz
 
 ## Wie der Hub entstanden ist
@@ -99,12 +99,11 @@ Anmeldung; er gehört deshalb nur ins eigene Netz, nicht ins offene Internet.
 - `docs/` – Betrieb auf dem Pi, [neue Versuche anlegen](docs/NEUES-PROJEKT.md),
   [Backlog](docs/backlog.md)
 
-## Vorgemerkt
+## Einstellungen
 
-- **AI-002 RAG einfach visualisiert:** Wie findet ein System die passenden
-  Stellen, bevor das Modell antwortet?
-- **Einstellungen:** ein eigener Bereich mit Zahnrad-Icon unten in der
-  Seitenleiste, über der Statuskarte. Was hineinkommt, ist noch offen.
+Unten in der Seitenleiste: Darstellung (hell, dunkel oder wie das System),
+Höchstzahl an Karten je Lernrunde, alle Daten als JSON-Datei sichern und den
+Lernstand je Versuch oder ganz zurücksetzen.
 
 ## Lizenz
 

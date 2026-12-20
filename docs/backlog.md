@@ -5,7 +5,7 @@ ausdünnen. Was danach übrig bleibt, wird
 einmal vollständig umgesetzt.
 
 Stand: 20.12.2026 · Status: **kuratiert** – alle Vorschläge übernommen,
-Track A, B, C und D fertig, Track AI begonnen (AI-001 mit AI-001.1)
+alle fünf Tracks fertig, die Ideen aus Abschnitt 3 als A-005 übernommen
 
 Vorgaben aus der Abstimmung:
 
@@ -116,8 +116,8 @@ Karten) an einem Projekt.
 
 ## 2. Backlog
 
-**18 Projekte und 12 Mini-Einheiten**, davon fertig: Track A, B, C und D sowie AI-001 mit 17 Projekten
-und 12 Mini-Einheiten. Als Nächstes dran: **AI-002**, das letzte Projekt. Gebaut wird Track für Track in der Reihenfolge
+**19 Projekte und 14 Mini-Einheiten**, alle fertig. Neue Themen bekommen die
+nächste Nummer in ihrem Track. Gebaut wurde Track für Track in der Reihenfolge
 A → B → C → D → AI, je Track ein Durchgang mit eigener Spezifikation
 (Teilprojekt 3+). Die Kernfrage ist ein Entwurf und wird beim Bau geschärft.
 Verweise in „Baut auf“ und „Führt zu“ nutzen die neue Zählung.
@@ -129,7 +129,8 @@ Verweise in „Baut auf“ und „Führt zu“ nutzen die neue Zählung.
 | A-001 ✓ | 001 | MDE | Wie viele Menschen braucht ein A/B-Test, um einen kleinen Unterschied zuverlässig zu erkennen? | A/B-Praxis | A-002 | A-001.1 Priorisierung (026) ✓ |
 | A-002 ✓ | 006 | Confidence Interval Visualizer | Was sagt ein Konfidenzintervall über das Ergebnis – und was nicht? | A-001 | A-003 | A-002.1 Zufall & Varianz (002) ✓, A-002.2 Bayes (009) ✓, A-002.3 Signifikant ≠ relevant (031) ✓ |
 | A-003 ✓ | 013 | Sample Ratio Mismatch Checker | Woran erkenne ich, dass ein Test kaputt ist, bevor ich sein Ergebnis lese? | A-001, A-002 | A-004 | – |
-| A-004 ✓ | 004 | Simpson's Paradox Visualizer | Wie kann ein Effekt in jedem Segment steigen und insgesamt fallen? | A-002 | D-003 ✓ | – |
+| A-004 ✓ | 004 | Simpson's Paradox Visualizer | Wie kann ein Effekt in jedem Segment steigen und insgesamt fallen? | A-002 | D-003 ✓, A-005 ✓ | – |
+| A-005 ✓ | – | Ein eigener Test von A bis Z | Wie wird aus einer Idee ein Test, dessen Ergebnis ich am Ende auch glauben kann? | A-001, A-003, D-003.1 | – | A-005.1 Hypothesen bilden ✓, A-005.2 Checkliste vor dem Start ✓ |
 
 ### Track B – Web & APIs ■ ✓
 
@@ -162,23 +163,23 @@ Selbstschreiben.
 | D-002 ✓ | 023 | Core Web Vitals Playground | Was messen LCP, CLS und INP, und was verschlechtert sie? | D-001 | D-003 ✓ | – |
 | D-003 ✓ | 007 | Conversion Funnel Simulator | Wie hängen Funnel-Schritte, Conversion und Umsatz zusammen – und wann widersprechen sie sich? | A-004 | A-001 ✓ | D-003.1 UX-Beobachtung als Hypothese ✓ |
 
-### Track AI & Automation ★
+### Track AI & Automation ★ ✓
 
 | Nr. | Alte ID | Projekt | Kernfrage | Baut auf | Führt zu | Mini-Einheiten |
 |---|---|---|---|---|---|---|
 | AI-001 ✓ | 027 | Prompt → Structured JSON | Wie bekomme ich verlässlich strukturierte Ausgaben von einem Modell – und wie prüfe ich sie? | B-001 | AI-002 | AI-001.1 KI als Coding-Co-Pilot ✓ |
-| AI-002 | 028 | RAG einfach visualisiert | Wie findet ein RAG-System die passenden Stellen, bevor das Modell antwortet? | AI-001 | – | – |
+| AI-002 ✓ | 028 | RAG einfach visualisiert | Wie findet ein RAG-System die passenden Stellen, bevor das Modell antwortet? | AI-001 | – | – |
 
 ### Zählung
 
 | | Projekte | davon fertig | Mini-Einheiten | davon fertig |
 |---|---:|---:|---:|---:|
-| A Experimentation & Data | 4 | 4 | 4 | 4 |
+| A Experimentation & Data | 5 | 5 | 6 | 6 |
 | B Web & APIs | 6 | 6 | 3 | 3 |
 | C Personalization | 3 | 3 | 3 | 3 |
 | D Digital Experience | 3 | 3 | 1 | 1 |
-| AI & Automation | 2 | 1 | 1 | 1 |
-| **Summe** | **18** | **17** | **12** | **12** |
+| AI & Automation | 2 | 2 | 1 | 1 |
+| **Summe** | **19** | **19** | **14** | **14** |
 
 Gestrichen oder aufgegangen (alte IDs): 002, 003, 009, 015, 016, 018, 019, 020, 021,
 025, 026, 029 (davon 002, 009, 019, 026 als Mini-Einheit erhalten).
@@ -187,8 +188,10 @@ Gestrichen oder aufgegangen (alte IDs): 002, 003, 009, 015, 016, 018, 019, 020, 
 
 ## 3. Ideen für später
 
-Am 24.10.2026 notiert und noch nicht eingeplant. Für jede Idee wird geprüft,
-ob daraus ein Projekt, eine Mini-Einheit oder ein Werkzeug wird.
+Am 24.10.2026 notiert, am 20.12.2026 übernommen: Simulator und Aufsetzen
+wurden zu A-005, Hypothesen zu A-005.1, die Checkliste zu A-005.2. Das
+Testwerkzeug bleibt dort allgemein, ohne Bedienanleitung für ein bestimmtes
+Produkt.
 
 - **Checkliste für eigene Tests:** Welche Infos und Zahlen braucht ein Test,
   und woher bekommt man sie?
