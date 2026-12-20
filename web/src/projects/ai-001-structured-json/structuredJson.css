@@ -1,0 +1,107 @@
+/* AI-001 Prompt → Structured JSON. Nur Tokens; jeder Zustand trägt Zeichen und Wort, die Farbe hilft
+   nur beim Überfliegen. */
+
+.so-demo,
+.so-section,
+.so-hood,
+.so-overview,
+.so-trace,
+.so-attempt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-4); min-width: 0; }
+.so-demo { container-type: inline-size; gap: var(--abstand-6); }
+.so-section > h3,
+.so-section > p,
+.so-hood > h3,
+.so-hood > p,
+.so-attempt > h4 { margin: 0; }
+.so-hood h3 { margin-top: var(--abstand-2); }
+.so-hint { margin: 0; font-size: 0.9rem; color: var(--farbe-text-gedaempft); }
+.so-section > [aria-live]:empty { margin-top: calc(-1 * var(--abstand-4)); }
+.so-num { font-family: var(--schrift-code); font-variant-numeric: tabular-nums; }
+
+/* Anweisung und Schalter */
+.so-control { display: grid; gap: var(--abstand-1); min-width: 0; }
+.so-control-label { font-size: 0.85rem; font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.so-control .segmented { max-width: 100%; flex-wrap: wrap; }
+@container (max-width: 47.99rem) {
+  .so-control .segmented { display: grid; }
+  .so-control .segmented-item { text-align: left; }
+  .so-control .segmented-item + .segmented-item { border-left: 0; border-top: var(--linie); }
+}
+.so-instruction,
+.so-message {
+  margin: 0;
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border: var(--linie);
+  border-left-width: 3px;
+  border-radius: var(--radius-klein);
+}
+.so-switches { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-5); }
+
+/* Übersicht: 20 Knöpfe, mindestens 44 px hoch */
+.so-summary { margin: 0; }
+.so-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+  gap: var(--abstand-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.so-cell {
+  display: grid;
+  gap: var(--abstand-1);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--abstand-2) var(--abstand-3);
+  text-align: left;
+  font: inherit;
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+  cursor: pointer;
+}
+.so-cell:hover { background: var(--farbe-hover-neutral); }
+.so-cell:focus-visible { outline: none; box-shadow: var(--fokus-ring); }
+.so-cell[aria-pressed='true'] { border-color: var(--farbe-akzent); box-shadow: inset 0 0 0 1px var(--farbe-akzent); }
+.so-cell-id { font-weight: var(--gewicht-halbfett); font-variant-numeric: tabular-nums; }
+.so-cell-state { display: inline-flex; align-items: center; gap: var(--abstand-1); font-size: 0.85rem; }
+.so-cell-correct .so-cell-state { color: var(--farbe-erfolg); }
+.so-cell-wrongContent .so-cell-state { color: var(--farbe-warnung); }
+.so-cell-invalid .so-cell-state { color: var(--farbe-fehler); }
+
+/* Weg einer Anfrage */
+.so-attempt { gap: var(--abstand-2); padding-top: var(--abstand-3); border-top: var(--linie); }
+.so-steps { display: grid; gap: var(--abstand-3); margin: 0; padding: 0; list-style: none; }
+.so-step { display: grid; justify-items: start; gap: var(--abstand-1); min-width: 0; }
+.so-step-name { font-size: 0.85rem; font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.so-raw {
+  justify-self: stretch;
+  margin: 0;
+  padding: var(--abstand-2) var(--abstand-3);
+  overflow-x: auto;
+  font-family: var(--schrift-code);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--farbe-flaeche-neutral);
+  border-radius: var(--radius-klein);
+}
+.so-note { font-size: 0.9rem; color: var(--farbe-text-gedaempft); }
+.so-list { margin: 0; padding-left: var(--abstand-5); }
+.so-errors code,
+.so-error { font-size: 0.85rem; overflow-wrap: anywhere; }
+.so-verdict { display: inline-flex; align-items: center; gap: var(--abstand-1); }
+.so-ok { background: var(--farbe-erfolg-weich); border-color: transparent; color: var(--farbe-erfolg); }
+.so-fail { background: var(--farbe-fehler-weich); border-color: transparent; color: var(--farbe-fehler); }
+.so-result { margin: 0; }
+
+/* Tabellen */
+.so-table table { width: 100%; min-width: 30rem; font-size: 0.9rem; }
+.so-table th,
+.so-table td { padding: var(--abstand-2) var(--abstand-3); border-bottom: var(--linie); text-align: left; vertical-align: middle; }
+.so-table thead th { font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.so-table tbody th { font-weight: var(--gewicht-normal); }
+.so-compare tr.is-current { background: var(--farbe-flaeche-neutral); }
+.so-compare tr.is-current th { font-weight: var(--gewicht-halbfett); }
