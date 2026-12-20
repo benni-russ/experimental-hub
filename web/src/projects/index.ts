@@ -48,6 +48,8 @@ import { meta as uxHypothesisMeta } from './d-003.1-ux-hypothesis/content';
 import { meta as structuredJsonMeta } from './ai-001-structured-json/content';
 import StructuredJsonSketch from './ai-001-structured-json/Sketch';
 import { meta as copilotMeta } from './ai-001.1-copilot/content';
+import { meta as ragMeta } from './ai-002-rag/content';
+import RagSketch from './ai-002-rag/Sketch';
 import SampleSketch from './000-sample/Sketch';
 
 export interface ProjectModule {
@@ -174,6 +176,12 @@ export const projects: ProjectModule[] = [
     UnderTheHood: lazy(() => import('./ai-001-structured-json/UnderTheHood')),
   },
   { meta: copilotMeta, UnderTheHood: lazy(() => import('./ai-001.1-copilot/Explanation')) },
+  {
+    meta: ragMeta,
+    Sketch: RagSketch,
+    Demo: lazy(() => import('./ai-002-rag/Demo')),
+    UnderTheHood: lazy(() => import('./ai-002-rag/UnderTheHood')),
+  },
 ];
 
 if (import.meta.env.DEV) {

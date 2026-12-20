@@ -1,0 +1,150 @@
+/* AI-002 RAG einfach visualisiert. Nur Tokens; jeder Zustand trägt Zeichen und Wort, die Farbe hilft
+   nur beim Überfliegen. Hält 375 px ohne seitliches Scrollen; nur die Tabelle scrollt in sich. */
+
+.rg-demo,
+.rg-section,
+.rg-hood,
+.rg-step,
+.rg-hit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-3); min-width: 0; }
+.rg-demo { container-type: inline-size; gap: var(--abstand-6); }
+.rg-section { gap: var(--abstand-4); }
+.rg-section > h3,
+.rg-section > p,
+.rg-hood > h3,
+.rg-hood > p,
+.rg-step > h4,
+.rg-step > p { margin: 0; }
+.rg-hood h3 { margin-top: var(--abstand-2); }
+.rg-hint { margin: 0; font-size: 0.9rem; color: var(--farbe-text-gedaempft); }
+.rg-section > [aria-live]:empty { margin-top: calc(-1 * var(--abstand-4)); }
+.rg-num { font-family: var(--schrift-code); font-variant-numeric: tabular-nums; }
+
+/* Fragen: zehn Knöpfe, mindestens 44 px hoch */
+.rg-queries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--abstand-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rg-query {
+  display: grid;
+  justify-items: start;
+  gap: var(--abstand-1);
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: var(--abstand-2) var(--abstand-3);
+  text-align: left;
+  font: inherit;
+  color: var(--farbe-text);
+  background: var(--farbe-flaeche);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+  cursor: pointer;
+}
+.rg-query:hover { background: var(--farbe-hover-neutral); }
+.rg-query:focus-visible { outline: none; box-shadow: var(--fokus-ring); }
+.rg-query[aria-pressed='true'] { border-color: var(--farbe-akzent); box-shadow: inset 0 0 0 1px var(--farbe-akzent); }
+.rg-query-num { font-size: 0.85rem; font-weight: var(--gewicht-halbfett); color: var(--farbe-text-gedaempft); }
+.rg-query-text { overflow-wrap: anywhere; }
+
+.rg-own { display: grid; gap: var(--abstand-1); min-width: 0; }
+.rg-own > label { font-weight: var(--gewicht-mittel); }
+.rg-own-row { display: flex; flex-wrap: wrap; gap: var(--abstand-2); }
+.rg-own-row .input { flex: 1 1 14rem; min-width: 0; }
+.rg-own-row .btn { display: inline-flex; align-items: center; gap: var(--abstand-1); }
+
+/* Schalter */
+.rg-control { display: grid; gap: var(--abstand-1); min-width: 0; }
+.rg-control-label { font-size: 0.85rem; font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.rg-control .segmented { max-width: 100%; flex-wrap: wrap; }
+.rg-switches { display: flex; flex-wrap: wrap; gap: var(--abstand-2) var(--abstand-5); }
+
+/* Urteile: Zeichen und Wort, Farbe nur zusätzlich */
+.rg-verdict { display: inline-flex; align-items: center; gap: var(--abstand-1); }
+.rg-ok { background: var(--farbe-erfolg-weich); border-color: transparent; color: var(--farbe-erfolg); }
+.rg-warn { background: var(--farbe-warnung-weich); border-color: transparent; color: var(--farbe-warnung); }
+.rg-fail { background: var(--farbe-fehler-weich); border-color: transparent; color: var(--farbe-fehler); }
+.rg-neutral { background: var(--farbe-flaeche-neutral); color: var(--farbe-text); }
+
+/* Suchweg */
+.rg-steps { display: grid; gap: var(--abstand-5); margin: 0; padding: 0; list-style: none; }
+.rg-step { gap: var(--abstand-2); padding-left: var(--abstand-4); border-left: 3px solid var(--farbe-rahmen); }
+.rg-step > h4 { font-size: 0.95rem; }
+.rg-asked { overflow-wrap: anywhere; }
+.rg-empty,
+.rg-missing { display: flex; align-items: flex-start; gap: var(--abstand-2); }
+.rg-empty .icon,
+.rg-missing .icon { flex: none; margin-top: 0.2em; }
+.rg-missing { font-size: 0.9rem; color: var(--farbe-text-gedaempft); }
+
+.rg-terms { display: flex; flex-wrap: wrap; gap: var(--abstand-1) var(--abstand-2); margin: 0; padding: 0; list-style: none; }
+.rg-term {
+  padding: 1px var(--abstand-2);
+  font-family: var(--schrift-code);
+  font-size: 0.85rem;
+  background: var(--farbe-flaeche-neutral);
+  border: var(--linie);
+  border-radius: var(--radius-klein);
+  overflow-wrap: anywhere;
+}
+.rg-term-extra { border-style: dashed; }
+.rg-term-note { font-family: var(--schrift-text); color: var(--farbe-text-gedaempft); }
+
+.rg-hits { display: grid; gap: var(--abstand-3); margin: 0; padding: 0; list-style: none; }
+.rg-hit { gap: var(--abstand-1); padding: var(--abstand-3); background: var(--farbe-flaeche); border: var(--linie); border-radius: var(--radius-klein); }
+.rg-hit > p { margin: 0; }
+.rg-hit-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-1) var(--abstand-2); }
+.rg-hit-id { font-family: var(--schrift-code); font-weight: var(--gewicht-halbfett); }
+.rg-hit-title { color: var(--farbe-text-gedaempft); }
+.rg-hit-text { overflow-wrap: anywhere; }
+.rg-hit-text mark { padding: 0 2px; color: inherit; background: var(--farbe-sekundaer-weich); border-bottom: 2px solid var(--farbe-sekundaer-tief); border-radius: 2px; }
+.rg-score { display: flex; align-items: center; gap: var(--abstand-2); font-size: 0.85rem; }
+.rg-bar-track { flex: 1 1 auto; height: 8px; min-width: 3rem; background: var(--farbe-daten-track); border-radius: var(--radius-rund); overflow: hidden; }
+.rg-bar { display: block; height: 100%; background: var(--farbe-daten-a); border-radius: var(--radius-rund); transition: width var(--animation-kurz) var(--animation-kurve); }
+
+.rg-prompt {
+  margin: 0;
+  padding: var(--abstand-2) var(--abstand-3);
+  font-family: var(--schrift-code);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--farbe-flaeche-neutral);
+  border-radius: var(--radius-klein);
+}
+.rg-answer {
+  margin: 0;
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border: var(--linie);
+  border-left-width: 3px;
+  border-radius: var(--radius-klein);
+  overflow-wrap: anywhere;
+}
+.rg-sources { font-size: 0.9rem; font-family: var(--schrift-code); overflow-wrap: anywhere; }
+.rg-result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-2); }
+
+/* Vergleich */
+.rg-table { width: 100%; min-width: 30rem; font-size: 0.9rem; border-collapse: collapse; }
+.rg-table th,
+.rg-table td { padding: var(--abstand-2) var(--abstand-3); border-bottom: var(--linie); text-align: left; vertical-align: middle; }
+.rg-table thead th { font-weight: var(--gewicht-mittel); color: var(--farbe-text-gedaempft); }
+.rg-table tbody th { font-weight: var(--gewicht-normal); white-space: nowrap; }
+.rg-table tr.rg-current { background: var(--farbe-flaeche-neutral); }
+.rg-table tr.rg-current th { font-weight: var(--gewicht-halbfett); }
+.rg-chosen { font-weight: var(--gewicht-normal); color: var(--farbe-text-gedaempft); }
+
+/* Unter der Haube */
+.rg-formula { margin: 0; padding: var(--abstand-3); overflow-x: auto; font-family: var(--schrift-code); font-size: 0.9rem; background: var(--farbe-flaeche-neutral); border-radius: var(--radius-klein); }
+.rg-hood ul,
+.rg-hood dl { margin: 0; padding-left: var(--abstand-5); }
+.rg-hood dl { padding-left: 0; display: grid; gap: var(--abstand-2); }
+.rg-hood dt { font-family: var(--schrift-code); font-weight: var(--gewicht-halbfett); }
+.rg-hood dd { margin: 0 0 0 var(--abstand-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-bar { transition: none; }
+}

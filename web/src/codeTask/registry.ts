@@ -34,4 +34,7 @@ export const CHECKS: Record<string, () => Promise<{ default: CheckModule }>> = {
   'AI-001-code-01': () => import('../projects/ai-001-structured-json/code/01.checks'),
   'AI-001-code-02': () => import('../projects/ai-001-structured-json/code/02.checks'),
   'AI-001-code-03': () => import('../projects/ai-001-structured-json/code/03.checks'),
+  'AI-002-code-01': () => import('../projects/ai-002-rag/code/01.checks'),
+  'AI-002-code-02': () => import('../projects/ai-002-rag/code/02.checks'),
+  'AI-002-code-03': () => import('../projects/ai-002-rag/code/03.checks'),
 };
