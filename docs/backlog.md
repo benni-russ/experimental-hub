@@ -4,8 +4,8 @@ Das alte Content-Backlog (30 Projekte, 18 Plan-B-Themen) für den Lern-Hub
 ausdünnen. Was danach übrig bleibt, wird
 einmal vollständig umgesetzt.
 
-Stand: 26.10.2026 · Status: **kuratiert** – alle Vorschläge übernommen,
-Track A, B, C und D fertig
+Stand: 20.12.2026 · Status: **kuratiert** – alle Vorschläge übernommen,
+Track A, B, C und D fertig, Track AI begonnen (AI-001 mit AI-001.1)
 
 Vorgaben aus der Abstimmung:
 
@@ -116,8 +116,8 @@ Karten) an einem Projekt.
 
 ## 2. Backlog
 
-**18 Projekte und 12 Mini-Einheiten**, davon fertig: Track A, B, C und D mit 16 Projekten
-und 11 Mini-Einheiten. Als Nächstes dran: **Track AI**, beginnend mit **AI-001**. Gebaut wird Track für Track in der Reihenfolge
+**18 Projekte und 12 Mini-Einheiten**, davon fertig: Track A, B, C und D sowie AI-001 mit 17 Projekten
+und 12 Mini-Einheiten. Als Nächstes dran: **AI-002**, das letzte Projekt. Gebaut wird Track für Track in der Reihenfolge
 A → B → C → D → AI, je Track ein Durchgang mit eigener Spezifikation
 (Teilprojekt 3+). Die Kernfrage ist ein Entwurf und wird beim Bau geschärft.
 Verweise in „Baut auf“ und „Führt zu“ nutzen die neue Zählung.
@@ -166,7 +166,7 @@ Selbstschreiben.
 
 | Nr. | Alte ID | Projekt | Kernfrage | Baut auf | Führt zu | Mini-Einheiten |
 |---|---|---|---|---|---|---|
-| AI-001 | 027 | Prompt → Structured JSON | Wie bekomme ich verlässlich strukturierte Ausgaben von einem Modell – und wie prüfe ich sie? | B-001 | AI-002 | AI-001.1 KI als Coding-Co-Pilot |
+| AI-001 ✓ | 027 | Prompt → Structured JSON | Wie bekomme ich verlässlich strukturierte Ausgaben von einem Modell – und wie prüfe ich sie? | B-001 | AI-002 | AI-001.1 KI als Coding-Co-Pilot ✓ |
 | AI-002 | 028 | RAG einfach visualisiert | Wie findet ein RAG-System die passenden Stellen, bevor das Modell antwortet? | AI-001 | – | – |
 
 ### Zählung
@@ -177,8 +177,8 @@ Selbstschreiben.
 | B Web & APIs | 6 | 6 | 3 | 3 |
 | C Personalization | 3 | 3 | 3 | 3 |
 | D Digital Experience | 3 | 3 | 1 | 1 |
-| AI & Automation | 2 | 0 | 1 | 0 |
-| **Summe** | **18** | **16** | **12** | **11** |
+| AI & Automation | 2 | 1 | 1 | 1 |
+| **Summe** | **18** | **17** | **12** | **12** |
 
 Gestrichen oder aufgegangen (alte IDs): 002, 003, 009, 015, 016, 018, 019, 020, 021,
 025, 026, 029 (davon 002, 009, 019, 026 als Mini-Einheit erhalten).
